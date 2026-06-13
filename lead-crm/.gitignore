@@ -5,3 +5,5 @@ dist
 .nitro
 .tanstack
 src/routeTree.gen.ts
+C：tmplead-crm-dev.log
+*.log
