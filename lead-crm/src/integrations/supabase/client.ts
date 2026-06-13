@@ -27,5 +27,13 @@ export function getSupabaseClient(): ReturnType<typeof createSupabaseClient> {
   return _supabase;
 }
 
-// Re-export as `supabase` for convenience; callers can also call getSupabaseClient() directly.
-export const supabase = getSupabaseClient();
+// Lazy proxy: defers client creation (and env-var validation) until first use,
+// so importing this module during build / route-tree generation never throws.
+export const supabase = new Proxy(
+  {} as ReturnType<typeof createSupabaseClient>,
+  {
+    get(_, prop, receiver) {
+      return Reflect.get(getSupabaseClient(), prop, receiver);
+    },
+  },
+);
