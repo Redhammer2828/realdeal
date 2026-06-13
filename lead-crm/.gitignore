@@ -4,3 +4,4 @@ dist
 .output
 .nitro
 .tanstack
+src/routeTree.gen.ts
