@@ -22,9 +22,10 @@ function createSupabaseClient() {
 
 let _supabase: ReturnType<typeof createSupabaseClient> | undefined;
 
-export const supabase = new Proxy({} as ReturnType<typeof createSupabaseClient>, {
-  get(_, prop, receiver) {
-    if (!_supabase) _supabase = createSupabaseClient();
-    return Reflect.get(_supabase, prop, receiver);
-  },
-});
+export function getSupabaseClient(): ReturnType<typeof createSupabaseClient> {
+  if (!_supabase) _supabase = createSupabaseClient();
+  return _supabase;
+}
+
+// Re-export as `supabase` for convenience; callers can also call getSupabaseClient() directly.
+export const supabase = getSupabaseClient();
