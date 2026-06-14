@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { LayoutDashboard, KanbanSquare, CalendarClock } from "lucide-react";
+import { LayoutDashboard, KanbanSquare, CalendarClock, Sparkles } from "lucide-react";
 
 const items = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/find-leads", label: "Find Leads", icon: Sparkles },
   { to: "/leads", label: "Leads", icon: KanbanSquare },
   { to: "/follow-ups", label: "Follow-ups", icon: CalendarClock },
 ];
