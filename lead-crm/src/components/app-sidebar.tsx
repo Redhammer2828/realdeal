@@ -9,18 +9,31 @@ const items = [
 
 export function AppSidebar() {
   return (
-    <aside className="flex w-60 flex-col gap-1 border-r bg-white p-4">
-      <div className="mb-6 px-2 text-lg font-semibold text-[var(--color-primary)]">
-        Octapus Leads
+    <aside className="flex w-64 flex-col gap-1 border-r bg-white px-4 py-6">
+      <div className="mb-8 flex items-center gap-2.5 px-2">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary)] text-sm font-bold text-white shadow-[var(--shadow-soft)]">
+          O
+        </div>
+        <div className="leading-tight">
+          <div className="text-sm font-semibold text-[var(--color-foreground)]">Octapus</div>
+          <div className="text-xs text-[var(--color-muted-foreground)]">Lead CRM</div>
+        </div>
       </div>
+
+      <p className="mb-2 px-3 text-[0.7rem] font-semibold uppercase tracking-wider text-[var(--color-muted-foreground)]">
+        Menu
+      </p>
       {items.map(({ to, label, icon: Icon }) => (
         <Link
           key={to}
           to={to}
-          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100"
-          activeProps={{ className: "bg-slate-100 font-medium text-slate-900" }}
+          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--color-muted-foreground)] transition-colors hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)]"
+          activeProps={{
+            className:
+              "bg-[var(--color-primary-soft)] font-semibold text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)]",
+          }}
         >
-          <Icon className="h-4 w-4" />
+          <Icon className="h-[1.1rem] w-[1.1rem]" strokeWidth={2} />
           {label}
         </Link>
       ))}

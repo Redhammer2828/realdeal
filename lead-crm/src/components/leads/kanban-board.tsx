@@ -19,16 +19,18 @@ export function KanbanBoard({ leads }: { leads: Lead[] }) {
         return (
           <div
             key={stage}
-            className="flex w-64 shrink-0 flex-col gap-2 rounded-xl bg-slate-100 p-3"
+            className="flex w-64 shrink-0 flex-col gap-2.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-muted)]/60 p-3"
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               const id = e.dataTransfer.getData("text/plain");
               if (id) move.mutate({ id, stage });
             }}
           >
-            <div className="flex items-center justify-between px-1 text-sm font-medium text-slate-700">
+            <div className="flex items-center justify-between px-1.5 pt-1 text-sm font-semibold text-[var(--color-foreground)]">
               <span>{stageLabel(stage)}</span>
-              <span className="text-slate-400">{inStage.length}</span>
+              <span className="rounded-full bg-white px-2 text-xs font-medium text-[var(--color-muted-foreground)]">
+                {inStage.length}
+              </span>
             </div>
             {inStage.map((lead) => (
               <div

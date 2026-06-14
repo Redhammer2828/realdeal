@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { Users, Send, Trophy, Wallet } from "lucide-react";
 import { getDashboardStats } from "@/lib/dashboard.functions";
 import { Card } from "@/components/ui/card";
 
@@ -9,20 +10,31 @@ function Dashboard() {
   const { data: stats } = useQuery({ queryKey: ["dashboard"], queryFn: () => getDashboardStats() });
 
   const cards = [
-    { label: "Total leads", value: stats?.totalLeads ?? 0 },
-    { label: "Contacted this week", value: stats?.contactedThisWeek ?? 0 },
-    { label: "Win rate", value: `${stats?.winRate ?? 0}%` },
-    { label: "Pipeline value", value: `AED ${(stats?.pipelineValue ?? 0).toLocaleString()}` },
+    { label: "Total leads", value: stats?.totalLeads ?? 0, icon: Users, tint: "#eff4ff", fg: "#2563eb" },
+    { label: "Contacted this week", value: stats?.contactedThisWeek ?? 0, icon: Send, tint: "#ecfdf5", fg: "#059669" },
+    { label: "Win rate", value: `${stats?.winRate ?? 0}%`, icon: Trophy, tint: "#fef3c7", fg: "#d97706" },
+    { label: "Pipeline value", value: `AED ${(stats?.pipelineValue ?? 0).toLocaleString()}`, icon: Wallet, tint: "#f5f3ff", fg: "#7c3aed" },
   ];
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold">Dashboard</h1>
+      <div className="mb-8">
+        <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
+        <p className="mt-1 text-sm text-[var(--color-muted-foreground)]">
+          Your pipeline at a glance.
+        </p>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {cards.map((c) => (
-          <Card key={c.label} className="p-5">
-            <div className="text-sm text-slate-500">{c.label}</div>
-            <div className="mt-2 text-3xl font-semibold text-slate-900">{c.value}</div>
+        {cards.map(({ label, value, icon: Icon, tint, fg }) => (
+          <Card key={label} className="p-5">
+            <div
+              className="flex h-10 w-10 items-center justify-center rounded-xl"
+              style={{ background: tint, color: fg }}
+            >
+              <Icon className="h-5 w-5" strokeWidth={2} />
+            </div>
+            <div className="mt-4 text-sm text-[var(--color-muted-foreground)]">{label}</div>
+            <div className="mt-1 text-3xl font-semibold tracking-tight">{value}</div>
           </Card>
         ))}
       </div>
