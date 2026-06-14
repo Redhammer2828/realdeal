@@ -10,6 +10,7 @@ import {
   scheduleApproachSteps,
   type ApproachStep,
 } from "@/lib/strategy.functions";
+import { scheduleApproachEmails } from "@/lib/email.functions";
 
 const CHANNEL_TONE: Record<Channel, string> = {
   linkedin: "bg-blue-50 text-blue-700",
@@ -17,7 +18,7 @@ const CHANNEL_TONE: Record<Channel, string> = {
   whatsapp: "bg-emerald-50 text-emerald-700",
 };
 
-export function ApproachStrategy({ leadId }: { leadId: string }) {
+export function ApproachStrategy({ leadId, leadEmail }: { leadId: string; leadEmail: string | null }) {
   const qc = useQueryClient();
   const [steps, setSteps] = useState<ApproachStep[] | null>(null);
   const [source, setSource] = useState<"ai" | "default" | null>(null);
@@ -29,17 +30,33 @@ export function ApproachStrategy({ leadId }: { leadId: string }) {
   });
 
   const schedule = useMutation({
-    mutationFn: () =>
-      scheduleApproachSteps({
-        data: {
-          leadId,
-          steps: (steps ?? []).map((s) => ({ day: s.day, channel: s.channel, goal: s.goal })),
-        },
-      }),
+    mutationFn: async () => {
+      const all = steps ?? [];
+      const r = await scheduleApproachSteps({
+        data: { leadId, steps: all.map((s) => ({ day: s.day, channel: s.channel, goal: s.goal })) },
+      });
+      let queued = 0;
+      const emailSteps = all.filter((s) => s.channel === "email");
+      if (leadEmail && emailSteps.length > 0) {
+        const er = await scheduleApproachEmails({
+          data: {
+            leadId,
+            toEmail: leadEmail,
+            emails: emailSteps.map((s) => ({ sendInDays: s.day, goal: s.goal, message: s.message })),
+          },
+        });
+        queued = er.queued;
+      }
+      return { scheduled: r.scheduled, queued };
+    },
     onSuccess: (r) => {
       qc.invalidateQueries({ queryKey: ["followups", leadId] });
       qc.invalidateQueries({ queryKey: ["followups-all"] });
-      toast.success(`Scheduled ${r.scheduled} touches as follow-ups`);
+      qc.invalidateQueries({ queryKey: ["email-queue", leadId] });
+      toast.success(
+        `Scheduled ${r.scheduled} touches` +
+          (r.queued > 0 ? ` · ${r.queued} emails auto-queued` : ""),
+      );
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -98,14 +115,21 @@ export function ApproachStrategy({ leadId }: { leadId: string }) {
             ))}
           </ol>
 
-          <Button
-            className="mt-4 bg-emerald-600 hover:bg-emerald-700"
-            onClick={() => schedule.mutate()}
-            disabled={schedule.isPending}
-          >
-            <CalendarPlus className="mr-2 h-4 w-4" />
-            {schedule.isPending ? "Scheduling…" : "Auto-schedule this plan"}
-          </Button>
+          <div className="mt-4">
+            <Button
+              className="bg-emerald-600 hover:bg-emerald-700"
+              onClick={() => schedule.mutate()}
+              disabled={schedule.isPending}
+            >
+              <CalendarPlus className="mr-2 h-4 w-4" />
+              {schedule.isPending ? "Scheduling…" : "Auto-schedule this plan"}
+            </Button>
+            <p className="mt-2 text-xs text-slate-500">
+              {leadEmail
+                ? "Email touches auto-send via Resend on schedule; LinkedIn/WhatsApp become follow-up reminders."
+                : "Add a contact email to this lead to auto-send the email touches. All touches become follow-up reminders."}
+            </p>
+          </div>
         </>
       )}
     </Card>

@@ -38,6 +38,21 @@ export type FollowUp = {
   completed: boolean;
 };
 
+export type EmailStatus = "pending" | "sent" | "failed";
+
+export type EmailQueueItem = {
+  id: string;
+  lead_id: string;
+  to_email: string;
+  subject: string;
+  body: string;
+  send_at: string;
+  status: EmailStatus;
+  error: string | null;
+  created_at: string;
+  sent_at: string | null;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -116,6 +131,34 @@ export type Database = {
           due_date?: string;
           note?: string | null;
           completed?: boolean;
+        };
+        Relationships: [];
+      };
+      email_queue: {
+        Row: EmailQueueItem;
+        Insert: {
+          id?: string;
+          lead_id: string;
+          to_email: string;
+          subject: string;
+          body: string;
+          send_at?: string;
+          status?: EmailStatus;
+          error?: string | null;
+          created_at?: string;
+          sent_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          lead_id?: string;
+          to_email?: string;
+          subject?: string;
+          body?: string;
+          send_at?: string;
+          status?: EmailStatus;
+          error?: string | null;
+          created_at?: string;
+          sent_at?: string | null;
         };
         Relationships: [];
       };
