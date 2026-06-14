@@ -2,16 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Sparkles, Plus, Check, Phone, Globe } from "lucide-react";
+import { Sparkles, Plus, Check, Phone, Globe, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import {
-  findProspects,
-  PROSPECT_INDUSTRIES,
-  PROSPECT_CITIES,
-  type Prospect,
-} from "@/lib/mock-prospects";
+import { PROSPECT_INDUSTRIES, PROSPECT_CITIES, type Prospect } from "@/lib/mock-prospects";
+import { discoverLeads } from "@/lib/discovery.functions";
 import { createLead } from "@/lib/leads.functions";
 
 export const Route = createFileRoute("/find-leads")({ component: FindLeadsPage });
@@ -20,19 +16,20 @@ function FindLeadsPage() {
   const qc = useQueryClient();
   const [industry, setIndustry] = useState("Any");
   const [city, setCity] = useState("Any");
+  const [count, setCount] = useState("6");
+  const [source, setSource] = useState<"ai" | "mock" | null>(null);
   const [results, setResults] = useState<Prospect[] | null>(null);
-  const [searching, setSearching] = useState(false);
   const [added, setAdded] = useState<Set<string>>(new Set());
 
-  const search = () => {
-    setSearching(true);
-    setResults(null);
-    // Simulate an AI discovery call.
-    setTimeout(() => {
-      setResults(findProspects({ industry, city }));
-      setSearching(false);
-    }, 700);
-  };
+  const discover = useMutation({
+    mutationFn: () =>
+      discoverLeads({ data: { industry, city, count: Number(count) } }),
+    onSuccess: (r) => {
+      setResults(r.prospects);
+      setSource(r.source);
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
 
   const addMut = useMutation({
     mutationFn: (p: Prospect) =>
@@ -41,10 +38,11 @@ function FindLeadsPage() {
           company_name: p.company_name,
           industry: p.industry,
           website: p.website === "—" ? undefined : p.website,
-          contact_name: p.contact_name,
-          contact_phone: p.contact_phone,
-          estimated_value: p.estimated_value,
+          contact_name: p.contact_name || undefined,
+          contact_phone: p.contact_phone || undefined,
+          estimated_value: p.estimated_value || undefined,
           source: `AI Find Leads · ${p.city}`,
+          notes: p.opening_line ? `AI opener: ${p.opening_line}` : undefined,
         },
       }),
     onSuccess: (_d, p) => {
@@ -64,7 +62,7 @@ function FindLeadsPage() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Find Leads</h1>
           <p className="text-sm text-[var(--color-muted-foreground)]">
-            AI scans the UAE market and surfaces prospects that fit Octapus services.
+            AI scans the UAE market and generates prospects that fit Octapus services.
           </p>
         </div>
       </div>
@@ -88,25 +86,36 @@ function FindLeadsPage() {
             </SelectContent>
           </Select>
         </Field>
-        <Button onClick={search} disabled={searching}>
-          <Sparkles className="mr-2 h-4 w-4" />
-          {searching ? "Scanning…" : "Find Leads with AI"}
+        <Field label="How many">
+          <Select value={count} onValueChange={setCount}>
+            <SelectTrigger className="w-28"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {["4", "6", "8", "10"].map((n) => <SelectItem key={n} value={n}>{n} leads</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </Field>
+        <Button onClick={() => discover.mutate()} disabled={discover.isPending}>
+          <Wand2 className="mr-2 h-4 w-4" />
+          {discover.isPending ? "AI scanning…" : "Generate Leads with AI"}
         </Button>
       </Card>
 
-      {searching && (
-        <p className="text-sm text-[var(--color-muted-foreground)]">Scanning the market…</p>
+      {discover.isPending && (
+        <p className="text-sm text-[var(--color-muted-foreground)]">AI is researching the market…</p>
       )}
 
       {results && results.length === 0 && (
-        <p className="text-sm text-[var(--color-muted-foreground)]">No prospects match those filters.</p>
+        <p className="text-sm text-[var(--color-muted-foreground)]">No prospects returned. Try different filters.</p>
       )}
 
       {results && results.length > 0 && (
         <>
-          <p className="mb-3 text-sm text-[var(--color-muted-foreground)]">
-            AI found <span className="font-semibold text-[var(--color-foreground)]">{results.length}</span> prospects, ranked by fit.
-          </p>
+          <div className="mb-3 flex items-center gap-2 text-sm text-[var(--color-muted-foreground)]">
+            <span>
+              Found <span className="font-semibold text-[var(--color-foreground)]">{results.length}</span> prospects, ranked by fit.
+            </span>
+            <SourceBadge source={source} />
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {results.map((p) => (
               <ProspectCard
@@ -122,6 +131,14 @@ function FindLeadsPage() {
       )}
     </div>
   );
+}
+
+function SourceBadge({ source }: { source: "ai" | "mock" | null }) {
+  if (source === "ai")
+    return <span className="rounded-full bg-[var(--color-primary-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--color-primary)]">AI generated</span>;
+  if (source === "mock")
+    return <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">Sample data (set LOVABLE_API_KEY for live AI)</span>;
+  return null;
 }
 
 function ProspectCard({
@@ -147,12 +164,26 @@ function ProspectCard({
 
       <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted-foreground)]">{p.reason}</p>
 
+      {p.recommended_service && (
+        <div className="mt-3">
+          <span className="rounded-md bg-[var(--color-muted)] px-2 py-1 text-xs font-medium text-[var(--color-foreground)]">
+            Pitch: {p.recommended_service}
+          </span>
+        </div>
+      )}
+
+      {p.opening_line && (
+        <p className="mt-3 rounded-lg border border-dashed border-[var(--color-border)] bg-[var(--color-muted)]/40 p-2.5 text-xs italic text-[var(--color-muted-foreground)]">
+          “{p.opening_line}”
+        </p>
+      )}
+
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--color-muted-foreground)]">
-        <span className="inline-flex items-center gap-1"><Phone className="h-3.5 w-3.5" />{p.contact_phone}</span>
+        {p.contact_phone && <span className="inline-flex items-center gap-1"><Phone className="h-3.5 w-3.5" />{p.contact_phone}</span>}
         <span className="inline-flex items-center gap-1"><Globe className="h-3.5 w-3.5" />{p.website}</span>
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-[var(--color-border)] pt-4">
+      <div className="mt-auto flex items-center justify-between border-t border-[var(--color-border)] pt-4">
         <span className="text-sm font-semibold text-[var(--color-primary)]">
           AED {p.estimated_value.toLocaleString()}
           <span className="ml-1 text-xs font-normal text-[var(--color-muted-foreground)]">est. deal</span>

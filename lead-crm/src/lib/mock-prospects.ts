@@ -12,6 +12,8 @@ export interface Prospect {
   estimated_value: number; // AED, AI-estimated deal size
   fit_score: number; // 0-100, AI relevance score
   reason: string; // why AI flagged this prospect
+  recommended_service?: string; // Octapus service AI suggests pitching
+  opening_line?: string; // AI-written outreach hook
 }
 
 export const PROSPECT_INDUSTRIES = [
