@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { PIPELINE_STAGES, stageLabel, channelLabel, type PipelineStage } from "@/lib/constants";
+import { ApproachStrategy } from "@/components/approach/approach-strategy";
 
 export const Route = createFileRoute("/leads/$id")({ component: LeadProfile });
 
@@ -89,6 +90,8 @@ function LeadProfile() {
           ))}
         </div>
       </Card>
+
+      <ApproachStrategy leadId={id} />
 
       <Card className="p-4">
         <h2 className="mb-3 text-sm font-medium text-slate-700">Contact</h2>
