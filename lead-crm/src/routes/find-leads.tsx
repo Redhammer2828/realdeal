@@ -17,13 +17,14 @@ function FindLeadsPage() {
   const [industry, setIndustry] = useState("Any");
   const [city, setCity] = useState("Any");
   const [count, setCount] = useState("6");
-  const [source, setSource] = useState<"ai" | "mock" | null>(null);
+  const [mode, setMode] = useState<"ai" | "real">("ai");
+  const [source, setSource] = useState<"ai" | "apify" | "mock" | null>(null);
   const [results, setResults] = useState<Prospect[] | null>(null);
   const [added, setAdded] = useState<Set<string>>(new Set());
 
   const discover = useMutation({
     mutationFn: () =>
-      discoverLeads({ data: { industry, city, count: Number(count) } }),
+      discoverLeads({ data: { industry, city, count: Number(count), mode } }),
     onSuccess: (r) => {
       setResults(r.prospects);
       setSource(r.source);
@@ -67,6 +68,11 @@ function FindLeadsPage() {
         </div>
       </div>
 
+      <div className="mb-4 inline-flex rounded-xl border border-[var(--color-border)] bg-white p-1">
+        <ModeTab active={mode === "ai"} onClick={() => setMode("ai")} label="AI generated" />
+        <ModeTab active={mode === "real"} onClick={() => setMode("real")} label="Real businesses (Apify)" />
+      </div>
+
       <Card className="mb-6 flex flex-wrap items-end gap-3 p-4">
         <Field label="Industry">
           <Select value={industry} onValueChange={setIndustry}>
@@ -96,7 +102,9 @@ function FindLeadsPage() {
         </Field>
         <Button onClick={() => discover.mutate()} disabled={discover.isPending}>
           <Wand2 className="mr-2 h-4 w-4" />
-          {discover.isPending ? "AI scanning…" : "Generate Leads with AI"}
+          {discover.isPending
+            ? mode === "real" ? "Scraping…" : "AI scanning…"
+            : mode === "real" ? "Find Real Leads" : "Generate Leads with AI"}
         </Button>
       </Card>
 
@@ -133,12 +141,29 @@ function FindLeadsPage() {
   );
 }
 
-function SourceBadge({ source }: { source: "ai" | "mock" | null }) {
+function SourceBadge({ source }: { source: "ai" | "apify" | "mock" | null }) {
   if (source === "ai")
     return <span className="rounded-full bg-[var(--color-primary-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--color-primary)]">AI generated</span>;
+  if (source === "apify")
+    return <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">Real · scraped + AI scored</span>;
   if (source === "mock")
-    return <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">Sample data (set LOVABLE_API_KEY for live AI)</span>;
+    return <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">Sample data (set API keys for live)</span>;
   return null;
+}
+
+function ModeTab({ active, onClick, label }: { active: boolean; onClick: () => void; label: string }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+        active
+          ? "bg-[var(--color-primary)] text-white"
+          : "text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]"
+      }`}
+    >
+      {label}
+    </button>
+  );
 }
 
 function ProspectCard({
