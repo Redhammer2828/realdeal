@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { KanbanSquare } from "lucide-react";
 import { listLeads } from "@/lib/leads.functions";
 import { KanbanBoard } from "@/components/leads/kanban-board";
 import { AddLeadDialog } from "@/components/leads/add-lead-dialog";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const Route = createFileRoute("/leads/")({ component: LeadsPage });
 
@@ -14,10 +16,12 @@ function LeadsPage() {
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Leads</h1>
-        <AddLeadDialog />
-      </div>
+      <PageHeader
+        icon={KanbanSquare}
+        title="Leads"
+        subtitle="Drag leads across your pipeline."
+        action={<AddLeadDialog />}
+      />
       {isLoading ? (
         <KanbanSkeleton />
       ) : isError ? (

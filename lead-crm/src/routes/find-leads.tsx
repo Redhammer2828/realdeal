@@ -9,6 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { PROSPECT_INDUSTRIES, PROSPECT_CITIES, type Prospect } from "@/lib/mock-prospects";
 import { discoverLeads } from "@/lib/discovery.functions";
 import { createLead } from "@/lib/leads.functions";
+import { PageHeader } from "@/components/ui/page-header";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export const Route = createFileRoute("/find-leads")({ component: FindLeadsPage });
 
@@ -56,17 +58,11 @@ function FindLeadsPage() {
 
   return (
     <div className="max-w-5xl">
-      <div className="mb-6 flex items-center gap-2.5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
-          <Sparkles className="h-5 w-5" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Find Leads</h1>
-          <p className="text-sm text-[var(--color-muted-foreground)]">
-            AI scans the UAE market and generates prospects that fit Octapus services.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        icon={Sparkles}
+        title="Find Leads"
+        subtitle="AI scans the UAE market and surfaces prospects that fit Octapus services."
+      />
 
       <div className="mb-4 inline-flex rounded-xl border border-[var(--color-border)] bg-white p-1">
         <ModeTab active={mode === "ai"} onClick={() => setMode("ai")} label="AI generated" />
@@ -107,6 +103,13 @@ function FindLeadsPage() {
             : mode === "real" ? "Find Real Leads" : "Generate Leads with AI"}
         </Button>
       </Card>
+
+      {!results && !discover.isPending && (
+        <EmptyState
+          title="Let AI find your next clients"
+          hint="Choose a niche and city, then generate a ranked list of UAE prospects — each scored, explained, and ready to pitch."
+        />
+      )}
 
       {discover.isPending && (
         <p className="text-sm text-[var(--color-muted-foreground)]">AI is researching the market…</p>

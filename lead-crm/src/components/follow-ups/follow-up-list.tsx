@@ -20,8 +20,12 @@ export function FollowUpList({ rows, todayIso }: { rows: Row[]; todayIso: string
   const overdue = rows.filter((r) => r.due_date < todayIso);
   const upcoming = rows.filter((r) => r.due_date >= todayIso);
 
-  const Item = ({ r }: { r: Row }) => (
-    <li className="flex items-center justify-between rounded-lg border bg-white px-4 py-3">
+  const Item = ({ r, overdue }: { r: Row; overdue?: boolean }) => (
+    <li
+      className={`flex items-center justify-between rounded-xl border bg-white px-4 py-3 shadow-[var(--shadow-card)] ${
+        overdue ? "border-l-4 border-l-red-400" : ""
+      }`}
+    >
       <div>
         <Link to="/leads/$id" params={{ id: r.lead_id }} className="font-medium text-slate-900 hover:underline">
           {r.leads?.company_name ?? "Lead"}
@@ -38,7 +42,7 @@ export function FollowUpList({ rows, todayIso }: { rows: Row[]; todayIso: string
     <div className="space-y-6">
       <section>
         <h2 className="mb-2 text-sm font-medium text-red-600">Overdue ({overdue.length})</h2>
-        <ul className="space-y-2">{overdue.map((r) => <Item key={r.id} r={r} />)}</ul>
+        <ul className="space-y-2">{overdue.map((r) => <Item key={r.id} r={r} overdue />)}</ul>
         {overdue.length === 0 && <p className="text-sm text-slate-400">Nothing overdue.</p>}
       </section>
       <section>
