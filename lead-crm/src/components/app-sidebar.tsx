@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { LayoutDashboard, KanbanSquare, CalendarClock, Sparkles } from "lucide-react";
+import { LayoutDashboard, KanbanSquare, CalendarClock, Sparkles, LogOut } from "lucide-react";
 import { Wordmark } from "@/components/brand/logo";
+import { supabase } from "@/integrations/supabase/client";
 
 const items = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -36,11 +37,20 @@ export function AppSidebar() {
         ))}
       </nav>
 
-      <div className="mt-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-muted)]/60 p-3.5">
-        <p className="text-xs font-semibold text-[var(--color-foreground)]">AI that writes your way in.</p>
-        <p className="mt-1 text-[0.7rem] leading-relaxed text-[var(--color-muted-foreground)]">
-          Find, score, and reach UAE leads across every channel.
-        </p>
+      <div className="mt-auto space-y-3">
+        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-muted)]/60 p-3.5">
+          <p className="text-xs font-semibold text-[var(--color-foreground)]">AI that writes your way in.</p>
+          <p className="mt-1 text-[0.7rem] leading-relaxed text-[var(--color-muted-foreground)]">
+            Find, score, and reach UAE leads across every channel.
+          </p>
+        </div>
+        <button
+          onClick={() => supabase.auth.signOut()}
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--color-muted-foreground)] transition-colors hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)]"
+        >
+          <LogOut className="h-[1.1rem] w-[1.1rem]" strokeWidth={2} />
+          Sign out
+        </button>
       </div>
     </aside>
   );

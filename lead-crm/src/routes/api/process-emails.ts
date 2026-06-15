@@ -10,8 +10,11 @@ export const Route = createFileRoute("/api/process-emails")({
       GET: async ({ request }) => {
         const secret = process.env.EMAIL_CRON_SECRET;
         if (secret) {
-          const provided = request.headers.get("x-cron-secret");
-          if (provided !== secret) {
+          // Accept either a custom header (cron-job.org etc.) or
+          // Vercel Cron's `Authorization: Bearer <secret>`.
+          const headerSecret = request.headers.get("x-cron-secret");
+          const bearer = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
+          if (headerSecret !== secret && bearer !== secret) {
             return new Response("Unauthorized", { status: 401 });
           }
         }

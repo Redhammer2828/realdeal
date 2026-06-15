@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "framework": null,
+  "crons": [
+    { "path": "/api/process-emails", "schedule": "0 */6 * * *" }
+  ]
+}

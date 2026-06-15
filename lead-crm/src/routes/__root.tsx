@@ -2,6 +2,7 @@ import { createRootRouteWithContext, Outlet, HeadContent, Scripts } from "@tanst
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { Toaster } from "sonner";
 import { AppSidebar } from "@/components/app-sidebar";
+import { AuthGate } from "@/components/auth/auth-gate";
 import appCss from "@/styles.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -19,10 +20,12 @@ function RootComponent() {
       <head><HeadContent /></head>
       <body>
         <QueryClientProvider client={queryClient}>
-          <div className="flex min-h-screen">
-            <AppSidebar />
-            <main className="flex-1 overflow-auto p-8"><Outlet /></main>
-          </div>
+          <AuthGate>
+            <div className="flex min-h-screen">
+              <AppSidebar />
+              <main className="flex-1 overflow-auto p-8"><Outlet /></main>
+            </div>
+          </AuthGate>
           <Toaster position="top-right" />
         </QueryClientProvider>
         <Scripts />
