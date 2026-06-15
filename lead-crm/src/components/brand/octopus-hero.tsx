@@ -14,11 +14,10 @@ export function OctopusHero({ className = "" }: { className?: string }) {
           <stop stopColor="#ffffff" stopOpacity="0.97" />
           <stop offset="1" stopColor="#ffffff" stopOpacity="0.78" />
         </linearGradient>
-        <radialGradient id="oh-eye" cx="0.36" cy="0.3" r="0.85">
-          <stop offset="0" stopColor="#2a2740" />
-          <stop offset="0.55" stopColor="#14121f" />
-          <stop offset="1" stopColor="#050509" />
-        </radialGradient>
+        <linearGradient id="oh-lens" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2c2c3a" />
+          <stop offset="1" stopColor="#101019" />
+        </linearGradient>
       </defs>
 
       {/* flowing tentacles */}
@@ -52,22 +51,28 @@ export function OctopusHero({ className = "" }: { className?: string }) {
         <circle cx="178" cy="80" r="2.4" /><circle cx="142" cy="86" r="2" />
       </g>
 
-      {/* big glossy eyes */}
-      <ellipse cx="126" cy="134" rx="35" ry="38" fill="url(#oh-eye)" />
-      <ellipse cx="194" cy="134" rx="35" ry="38" fill="url(#oh-eye)" />
-      {/* big highlights */}
-      <circle cx="114" cy="120" r="12" fill="#fff" />
-      <circle cx="182" cy="120" r="12" fill="#fff" />
-      <circle cx="136" cy="146" r="5" fill="#fff" opacity="0.9" />
-      <circle cx="204" cy="146" r="5" fill="#fff" opacity="0.9" />
+      {/* sunglasses */}
+      <g>
+        {/* top frame bar + arms */}
+        <path d="M86 124 C100 116 132 114 150 120 M170 120 C188 114 220 116 234 124"
+          stroke="#14121f" strokeWidth="5" strokeLinecap="round" fill="none" />
+        {/* bridge */}
+        <path d="M150 124 C155 121 165 121 170 124" stroke="#14121f" strokeWidth="5" strokeLinecap="round" fill="none" />
+        {/* lenses */}
+        <rect x="98" y="122" width="52" height="40" rx="15" fill="url(#oh-lens)" stroke="#14121f" strokeWidth="3" />
+        <rect x="170" y="122" width="52" height="40" rx="15" fill="url(#oh-lens)" stroke="#14121f" strokeWidth="3" />
+        {/* subtle sheen */}
+        <path d="M106 130 L122 130 L112 150 L102 150 Z" fill="#fff" opacity="0.14" />
+        <path d="M178 130 L194 130 L184 150 L174 150 Z" fill="#fff" opacity="0.14" />
+      </g>
 
       {/* smile + tongue */}
       <path d="M150 178 C156 186 164 186 170 178" stroke="#5B4BE8" strokeWidth="3.5" strokeLinecap="round" fill="none" />
       <path d="M156 182 C158 188 162 188 164 182 Z" fill="#fb7185" />
 
       {/* cheeks */}
-      <circle cx="100" cy="158" r="8" fill="#fb7185" opacity="0.5" />
-      <circle cx="220" cy="158" r="8" fill="#fb7185" opacity="0.5" />
+      <circle cx="104" cy="168" r="7" fill="#fb7185" opacity="0.4" />
+      <circle cx="216" cy="168" r="7" fill="#fb7185" opacity="0.4" />
     </svg>
   );
 }
