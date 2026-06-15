@@ -18,11 +18,14 @@ function Dashboard() {
 
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
-        <p className="mt-1 text-sm text-[var(--color-muted-foreground)]">
-          Your pipeline at a glance.
-        </p>
+      <div className="mb-8 overflow-hidden rounded-3xl bg-gradient-ink p-7 text-white shadow-[var(--shadow-soft)]">
+        <div className="relative z-10">
+          <p className="text-sm font-medium text-white/80">Welcome back</p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight text-white">Here's your pipeline</h1>
+          <p className="mt-2 max-w-md text-sm text-white/80">
+            Find leads, let AI plan the approach, and reach every prospect across channels.
+          </p>
+        </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map(({ label, value, icon: Icon, tint, fg }) => (
