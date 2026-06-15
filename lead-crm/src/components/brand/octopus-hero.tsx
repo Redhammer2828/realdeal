@@ -1,51 +1,72 @@
-// Large decorative octopus mascot — 8 curling tentacles, friendly face.
-// Drawn in translucent white to sit on the gradient hero.
+// Cute octopus mascot — big round eyes, tiny smile, flowing tentacles with
+// suction cups. Drawn translucent white to sit on the gradient hero.
 export function OctopusHero({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 320 280"
+      viewBox="0 0 320 300"
       className={className}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden
     >
       <defs>
-        <linearGradient id="oh-body" x1="80" y1="40" x2="240" y2="200" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#ffffff" stopOpacity="0.95" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0.75" />
+        <linearGradient id="oh-body" x1="80" y1="40" x2="240" y2="210" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#ffffff" stopOpacity="0.97" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0.78" />
         </linearGradient>
+        <radialGradient id="oh-eye" cx="0.38" cy="0.32" r="0.75">
+          <stop offset="0" stopColor="#3b3550" />
+          <stop offset="1" stopColor="#11101c" />
+        </radialGradient>
       </defs>
 
-      {/* tentacles */}
-      <g stroke="url(#oh-body)" strokeWidth="13" strokeLinecap="round" fill="none" opacity="0.9">
-        <path d="M120 170 C95 200 70 205 55 240 C48 255 60 268 74 258" />
-        <path d="M135 178 C120 215 110 230 96 260" />
-        <path d="M160 182 C158 220 158 240 158 266" />
-        <path d="M185 178 C200 215 210 230 224 260" />
-        <path d="M200 170 C225 200 250 205 265 240 C272 255 260 268 246 258" />
-        <path d="M110 158 C78 175 56 168 40 185" />
-        <path d="M210 158 C242 175 264 168 280 185" />
-        <path d="M160 185 C160 210 150 235 138 250" opacity="0.6" />
+      {/* flowing tentacles */}
+      <g fill="url(#oh-body)">
+        <path d="M132 176 C108 196 92 214 70 214 C50 214 44 230 60 236 C40 236 40 214 64 206 C84 199 96 186 118 168 Z" />
+        <path d="M146 184 C134 214 126 236 108 250 C98 258 104 244 112 230 C120 216 124 200 134 180 Z" />
+        <path d="M174 184 C186 214 194 236 212 250 C222 258 216 244 208 230 C200 216 196 200 186 180 Z" />
+        <path d="M188 176 C212 196 228 214 250 214 C270 214 276 230 260 236 C280 236 280 214 256 206 C236 199 224 186 202 168 Z" />
+        <path d="M120 162 C92 172 70 168 52 180 C40 188 50 196 62 188 C78 178 98 178 124 172 Z" />
+        <path d="M200 162 C228 172 250 168 268 180 C280 188 270 196 258 188 C242 178 222 178 196 172 Z" />
+        <path d="M160 188 C158 214 150 240 138 256 C150 246 162 230 162 210 C172 230 168 246 180 256 C170 240 162 214 160 188 Z" opacity="0.85" />
+      </g>
+
+      {/* suction-cup dots */}
+      <g fill="#fff" opacity="0.55">
+        <circle cx="78" cy="222" r="2.4" /><circle cx="92" cy="212" r="2.4" /><circle cx="108" cy="204" r="2.4" />
+        <circle cx="120" cy="244" r="2.4" /><circle cx="128" cy="228" r="2.4" />
+        <circle cx="200" cy="244" r="2.4" /><circle cx="192" cy="228" r="2.4" />
+        <circle cx="242" cy="222" r="2.4" /><circle cx="228" cy="212" r="2.4" /><circle cx="212" cy="204" r="2.4" />
       </g>
 
       {/* head */}
       <path
-        d="M160 50 C112 50 80 86 80 128 C80 152 92 168 108 180 C124 190 140 192 160 192 C180 192 196 190 212 180 C228 168 240 152 240 128 C240 86 208 50 160 50 Z"
+        d="M160 44 C106 44 74 84 74 130 C74 158 88 178 108 190 C124 199 140 200 160 200 C180 200 196 199 212 190 C232 178 246 158 246 130 C246 84 214 44 160 44 Z"
         fill="url(#oh-body)"
       />
 
-      {/* eyes */}
-      <circle cx="138" cy="120" r="13" fill="#4F46E5" />
-      <circle cx="182" cy="120" r="13" fill="#4F46E5" />
-      <circle cx="142" cy="116" r="4.5" fill="#fff" />
-      <circle cx="186" cy="116" r="4.5" fill="#fff" />
+      {/* freckles */}
+      <g fill="#c7d2fe" opacity="0.7">
+        <circle cx="150" cy="74" r="2.6" /><circle cx="166" cy="70" r="2.2" />
+        <circle cx="178" cy="80" r="2.4" /><circle cx="142" cy="86" r="2" />
+      </g>
 
-      {/* smile */}
-      <path d="M146 146 C154 156 166 156 174 146" stroke="#4F46E5" strokeWidth="4.5" strokeLinecap="round" fill="none" />
+      {/* big eyes */}
+      <ellipse cx="130" cy="132" rx="27" ry="31" fill="url(#oh-eye)" />
+      <ellipse cx="190" cy="132" rx="27" ry="31" fill="url(#oh-eye)" />
+      {/* glints */}
+      <circle cx="121" cy="121" r="8" fill="#fff" />
+      <circle cx="181" cy="121" r="8" fill="#fff" />
+      <circle cx="138" cy="140" r="3.5" fill="#fff" opacity="0.85" />
+      <circle cx="198" cy="140" r="3.5" fill="#fff" opacity="0.85" />
+
+      {/* smile + tongue */}
+      <path d="M150 166 C156 174 164 174 170 166" stroke="#5B4BE8" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+      <path d="M156 170 C158 176 162 176 164 170 Z" fill="#fb7185" />
 
       {/* cheeks */}
-      <circle cx="120" cy="140" r="7" fill="#7C3AED" opacity="0.35" />
-      <circle cx="200" cy="140" r="7" fill="#7C3AED" opacity="0.35" />
+      <circle cx="108" cy="152" r="8" fill="#fb7185" opacity="0.45" />
+      <circle cx="212" cy="152" r="8" fill="#fb7185" opacity="0.45" />
     </svg>
   );
 }

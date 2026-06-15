@@ -15,8 +15,12 @@ export function Logo({ size = 36 }: { size?: number }) {
         d="M24 11c-5.2 0-9 4-9 9 0 3.1 1.5 5.3 3 6.7v3.1c0 .8.9 1.2 1.5.7l1.4-1.1c.9.2 1.9.3 3.1.3s2.2-.1 3.1-.3l1.4 1.1c.6.5 1.5.1 1.5-.7v-3.1c1.5-1.4 3-3.6 3-6.7 0-5-3.8-9-9-9Z"
         fill="#fff"
       />
-      <circle cx="20.8" cy="19.8" r="1.7" fill="#4F6BFF" />
-      <circle cx="27.2" cy="19.8" r="1.7" fill="#4F6BFF" />
+      {/* big round eyes */}
+      <ellipse cx="20.4" cy="20.2" rx="3.1" ry="3.6" fill="#11101c" />
+      <ellipse cx="27.6" cy="20.2" rx="3.1" ry="3.6" fill="#11101c" />
+      <circle cx="19.3" cy="18.9" r="1.05" fill="#fff" />
+      <circle cx="26.5" cy="18.9" r="1.05" fill="#fff" />
+      {/* tentacles */}
       <path d="M18 31c-.6 1.8-2 2.6-3.6 2.8M24 31.4v2.6M30 31c.6 1.8 2 2.6 3.6 2.8"
         stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
