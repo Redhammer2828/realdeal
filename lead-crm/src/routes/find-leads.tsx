@@ -181,7 +181,7 @@ function ProspectCard({
   onAdd: () => void;
 }) {
   return (
-    <Card className="flex flex-col p-5">
+    <Card className="animate-rise flex flex-col p-5 transition-shadow hover:shadow-[var(--shadow-soft)]">
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="font-semibold text-[var(--color-foreground)]">{p.company_name}</div>
@@ -231,14 +231,23 @@ function ProspectCard({
 }
 
 function FitBadge({ score }: { score: number }) {
-  const tone =
-    score >= 85 ? "bg-emerald-50 text-emerald-700"
-    : score >= 75 ? "bg-blue-50 text-blue-700"
-    : "bg-amber-50 text-amber-700";
+  const color = score >= 85 ? "#10b981" : score >= 75 ? "#4f46e5" : "#f59e0b";
+  const r = 18;
+  const circ = 2 * Math.PI * r;
+  const dash = (score / 100) * circ;
   return (
-    <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${tone}`}>
-      {score}% fit
-    </span>
+    <div className="relative shrink-0" title={`${score}% fit`}>
+      <svg width="48" height="48" viewBox="0 0 48 48" className="-rotate-90">
+        <circle cx="24" cy="24" r={r} fill="none" stroke="#eef0ff" strokeWidth="5" />
+        <circle
+          cx="24" cy="24" r={r} fill="none" stroke={color} strokeWidth="5" strokeLinecap="round"
+          strokeDasharray={`${dash} ${circ}`}
+        />
+      </svg>
+      <span className="absolute inset-0 flex items-center justify-center text-[0.7rem] font-bold" style={{ color }}>
+        {score}
+      </span>
+    </div>
   );
 }
 

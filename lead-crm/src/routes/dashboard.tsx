@@ -26,8 +26,8 @@ function Dashboard() {
           className="pointer-events-none absolute inset-0 opacity-[0.12]"
           style={{ backgroundImage: "radial-gradient(#fff 1.2px, transparent 1.2px)", backgroundSize: "22px 22px" }}
         />
-        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-violet-300/20 blur-3xl" />
+        <div className="animate-blob pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
+        <div className="animate-blob pointer-events-none absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-violet-300/20 blur-3xl" style={{ animationDelay: "-6s" }} />
 
         <div className="relative z-10 flex items-center justify-between gap-6">
           <div className="max-w-lg">
@@ -49,7 +49,7 @@ function Dashboard() {
           </div>
 
           <div className="relative hidden shrink-0 md:block">
-            <OctopusHero className="h-56 w-64 drop-shadow-2xl" />
+            <OctopusHero className="animate-float h-56 w-64 drop-shadow-2xl" />
           </div>
         </div>
       </div>
