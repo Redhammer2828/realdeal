@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { Logo } from "@/components/brand/logo";
+import { Wordmark } from "@/components/brand/logo";
 import { OctopusHero } from "@/components/brand/octopus-hero";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,12 +57,8 @@ function LoginScreen() {
           style={{ backgroundImage: "radial-gradient(#fff 1.2px, transparent 1.2px)", backgroundSize: "22px 22px" }}
         />
         <div className="animate-blob pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
-        <div className="relative z-10 flex items-center gap-2.5">
-          <Logo size={40} />
-          <div>
-            <div className="text-lg font-bold" style={{ fontFamily: "var(--font-display)" }}>Inkwell</div>
-            <div className="text-xs text-white/70">by Octapus</div>
-          </div>
+        <div className="relative z-10">
+          <Wordmark onDark />
         </div>
         <div className="relative z-10">
           <OctopusHero className="animate-float mb-6 h-44 w-52" />
@@ -79,9 +75,8 @@ function LoginScreen() {
       {/* right: form */}
       <div className="flex w-full items-center justify-center p-8 lg:w-1/2">
         <form onSubmit={submit} className="w-full max-w-sm">
-          <div className="mb-6 flex items-center gap-2.5 lg:hidden">
-            <Logo size={34} />
-            <span className="text-lg font-bold" style={{ fontFamily: "var(--font-display)" }}>Inkwell</span>
+          <div className="mb-6 lg:hidden">
+            <Wordmark />
           </div>
           <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
           <p className="mt-1 text-sm text-[var(--color-muted-foreground)]">Sign in to your workspace.</p>

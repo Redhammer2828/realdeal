@@ -7,7 +7,7 @@ import appCss from "@/styles.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    meta: [{ charSet: "utf-8" }, { name: "viewport", content: "width=device-width, initial-scale=1" }, { title: "Inkwell — by Octapus" }],
+    meta: [{ charSet: "utf-8" }, { name: "viewport", content: "width=device-width, initial-scale=1" }, { title: "real lead deal — by Octapus" }],
     links: [{ rel: "stylesheet", href: appCss }],
   }),
   component: RootComponent,

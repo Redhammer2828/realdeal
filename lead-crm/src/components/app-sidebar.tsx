@@ -39,7 +39,7 @@ export function AppSidebar() {
 
       <div className="mt-auto space-y-3">
         <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-muted)]/60 p-3.5">
-          <p className="text-xs font-semibold text-[var(--color-foreground)]">AI that writes your way in.</p>
+          <p className="text-xs font-semibold text-[var(--color-foreground)]">Software with Purpose.</p>
           <p className="mt-1 text-[0.7rem] leading-relaxed text-[var(--color-muted-foreground)]">
             Find, score, and reach UAE leads across every channel.
           </p>

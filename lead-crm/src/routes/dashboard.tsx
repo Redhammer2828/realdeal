@@ -32,7 +32,7 @@ function Dashboard() {
         <div className="relative z-10 flex items-center justify-between gap-6">
           <div className="max-w-lg">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> Inkwell · live workspace
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> real lead deal · live
             </span>
             <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-white">
               Reach every lead,<br />on every channel.
