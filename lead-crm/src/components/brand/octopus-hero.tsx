@@ -14,9 +14,10 @@ export function OctopusHero({ className = "" }: { className?: string }) {
           <stop stopColor="#ffffff" stopOpacity="0.97" />
           <stop offset="1" stopColor="#ffffff" stopOpacity="0.78" />
         </linearGradient>
-        <radialGradient id="oh-eye" cx="0.38" cy="0.32" r="0.75">
-          <stop offset="0" stopColor="#3b3550" />
-          <stop offset="1" stopColor="#11101c" />
+        <radialGradient id="oh-eye" cx="0.36" cy="0.3" r="0.85">
+          <stop offset="0" stopColor="#2a2740" />
+          <stop offset="0.55" stopColor="#14121f" />
+          <stop offset="1" stopColor="#050509" />
         </radialGradient>
       </defs>
 
@@ -51,22 +52,22 @@ export function OctopusHero({ className = "" }: { className?: string }) {
         <circle cx="178" cy="80" r="2.4" /><circle cx="142" cy="86" r="2" />
       </g>
 
-      {/* big eyes */}
-      <ellipse cx="130" cy="132" rx="27" ry="31" fill="url(#oh-eye)" />
-      <ellipse cx="190" cy="132" rx="27" ry="31" fill="url(#oh-eye)" />
-      {/* glints */}
-      <circle cx="121" cy="121" r="8" fill="#fff" />
-      <circle cx="181" cy="121" r="8" fill="#fff" />
-      <circle cx="138" cy="140" r="3.5" fill="#fff" opacity="0.85" />
-      <circle cx="198" cy="140" r="3.5" fill="#fff" opacity="0.85" />
+      {/* big glossy eyes */}
+      <ellipse cx="126" cy="134" rx="35" ry="38" fill="url(#oh-eye)" />
+      <ellipse cx="194" cy="134" rx="35" ry="38" fill="url(#oh-eye)" />
+      {/* big highlights */}
+      <circle cx="114" cy="120" r="12" fill="#fff" />
+      <circle cx="182" cy="120" r="12" fill="#fff" />
+      <circle cx="136" cy="146" r="5" fill="#fff" opacity="0.9" />
+      <circle cx="204" cy="146" r="5" fill="#fff" opacity="0.9" />
 
       {/* smile + tongue */}
-      <path d="M150 166 C156 174 164 174 170 166" stroke="#5B4BE8" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-      <path d="M156 170 C158 176 162 176 164 170 Z" fill="#fb7185" />
+      <path d="M150 178 C156 186 164 186 170 178" stroke="#5B4BE8" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+      <path d="M156 182 C158 188 162 188 164 182 Z" fill="#fb7185" />
 
       {/* cheeks */}
-      <circle cx="108" cy="152" r="8" fill="#fb7185" opacity="0.45" />
-      <circle cx="212" cy="152" r="8" fill="#fb7185" opacity="0.45" />
+      <circle cx="100" cy="158" r="8" fill="#fb7185" opacity="0.5" />
+      <circle cx="220" cy="158" r="8" fill="#fb7185" opacity="0.5" />
     </svg>
   );
 }
