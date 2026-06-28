@@ -1,0 +1,48 @@
+{
+  "name": "Agent",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "photo_url": {
+      "type": "string"
+    },
+    "performance_score": {
+      "type": "number"
+    },
+    "deals_closed": {
+      "type": "number",
+      "default": 0
+    },
+    "pipeline_value": {
+      "type": "number",
+      "default": 0
+    },
+    "commission_generated": {
+      "type": "number",
+      "default": 0
+    },
+    "specialty": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

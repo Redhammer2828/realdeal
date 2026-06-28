@@ -1,0 +1,30 @@
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+import path from 'path'
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: { '@': path.resolve(__dirname, './src') }
+  },
+  server: {
+    allowedHosts: true,
+    proxy: {
+      '/api/nvidia': {
+        target: 'https://integrate.api.nvidia.com/v1',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/nvidia/, ''),
+      },
+      '/api/apify': {
+        target: 'https://api.apify.com/v2',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/apify/, ''),
+      },
+      '/api/places': {
+        target: 'https://places.googleapis.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/places/, ''),
+      }
+    }
+  }
+})
